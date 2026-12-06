@@ -29,28 +29,22 @@ function _(e) {
 //#endregion
 //#region src/Panel.tsx
 function v() {
-	let { Slider: n } = g.components, { Stack: r, Toggle: i } = g.ui, a = g.develop.useParamScope(), c = f(a.getParams()), l = (e) => a.setParams(p({
-		...f(a.getParams()),
+	let { Slider: n } = g.components, { Stack: r } = g.ui, i = g.develop.useParamScope(), a = f(i.getParams()), c = (e) => i.setParams(p({
+		...f(i.getParams()),
 		...e
 	}));
 	return /* @__PURE__ */ h.createElement(r, {
 		gap: 6,
-		style: { padding: 8 }
-	}, /* @__PURE__ */ h.createElement(i, {
-		label: o.enabled,
-		checked: c.enabled,
-		onChange: (e) => {
-			l({ enabled: e }), a.commit(s("enabled"));
-		}
-	}), /* @__PURE__ */ h.createElement(n, {
+		style: i.maskId === null ? { padding: 12 } : void 0
+	}, /* @__PURE__ */ h.createElement(n, {
 		label: o.threshold,
-		value: c.threshold,
+		value: a.threshold,
 		min: t.threshold.min,
 		max: t.threshold.max,
 		step: 1,
 		defaultValue: e.threshold,
-		onChange: (e) => l({ threshold: e }),
-		onCommit: () => a.commit(s("threshold"))
+		onChange: (e) => c({ threshold: e }),
+		onCommit: () => i.commit(s("threshold"))
 	}));
 }
 //#endregion
@@ -225,7 +219,8 @@ function G(e) {
 		mask: {
 			component: v,
 			owns: l.map(u)
-		}
+		},
+		switch: { param: u("enabled") }
 	});
 }
 function K() {}

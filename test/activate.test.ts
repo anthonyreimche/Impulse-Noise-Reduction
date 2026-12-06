@@ -13,6 +13,13 @@ describe("activate", () => {
     deactivate();
   });
 
+  it("declares the panel's switch on the effect's own param", () => {
+    const rig = fakeApi();
+    activate(rig.api);
+    expect(rig.panels[0].switch).toEqual({ param: qualified("enabled") });
+    deactivate();
+  });
+
   it("resets the photo to off at the default threshold, as one undo step", () => {
     const rig = fakeApi({ [qualified("enabled")]: 1, [qualified("threshold")]: 90 });
     activate(rig.api);

@@ -15,22 +15,26 @@ function setup(params: Record<string, unknown> = {}) {
     if (!found) throw new Error("no Threshold slider");
     return found;
   };
-  const toggle = () => {
-    const found = view.container.querySelector<HTMLInputElement>('input[type="checkbox"]');
-    if (!found) throw new Error("no switch");
-    return found;
-  };
-  return { rig, view, slider, toggle };
+  return { rig, view, slider };
 }
 
 afterEach(cleanup);
 
 describe("the panel", () => {
-  it("has the tool's switch and its one slider", () => {
-    const { rig, view, toggle } = setup();
+  it("has its one slider and no switch or title row of its own, since core's panel header carries the switch", () => {
+    const { rig, view } = setup();
     expect(rig.sliders(view.container).map((s) => s.label)).toEqual(["Threshold"]);
-    expect(toggle().getAttribute("aria-label")).toBe("Enabled");
-    expect(toggle().checked).toBe(false);
+    expect(view.container.querySelector('input[type="checkbox"]')).toBeNull();
+    expect(view.container.querySelector("section")).toBeNull();
+  });
+
+  it("insets its body by 12 px in the dock, as the other panels do, and adds nothing in a mask card", () => {
+    const { view } = setup();
+    expect((view.container.firstElementChild as HTMLElement).style.padding).toBe("12px");
+    const rig = fakeApi({}, "m1");
+    activate(rig.api);
+    const mask = render(<ImpulseNoiseReductionPanel />);
+    expect((mask.container.lastElementChild as HTMLElement).style.padding).toBe("");
   });
 
   it("shows the tool's default and range: 50 of 0 to 100", () => {
@@ -45,14 +49,5 @@ describe("the panel", () => {
     expect(slider().value).toBe(80);
     act(() => slider().onCommit?.());
     expect(rig.commits).toEqual(["Impulse Noise Reduction: Threshold"]);
-  });
-
-  it("turns on and off, each one undo step, and keeps the threshold", () => {
-    const { rig, toggle } = setup({ [qualified("threshold")]: 30 });
-    act(() => toggle().click());
-    expect(rig.params()).toEqual({ [qualified("enabled")]: 1, [qualified("threshold")]: 30 });
-    act(() => toggle().click());
-    expect(rig.params()[qualified("enabled")]).toBe(0);
-    expect(rig.commits).toEqual(["Impulse Noise Reduction: Enabled", "Impulse Noise Reduction: Enabled"]);
   });
 });

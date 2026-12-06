@@ -8,9 +8,10 @@ replaces it from the pixels next to it, and leaves every other pixel alone.
 
 ## The controls
 
-- **Enabled**: the tool is off until you turn it on. Threshold has no value that
-  does nothing (even at 0 it still looks), so the tool needs its own switch. While it is off the photo
-  renders bit for bit unchanged and nothing runs.
+- The switch in the panel's header: the tool is off until you turn it on.
+  Threshold has no value that does nothing (even at 0 it still looks), so the
+  tool needs its own switch. While it is off the photo renders bit for bit
+  unchanged and nothing runs.
 - **Threshold** (0 to 100, default 50): how aggressively to look. Higher
   catches fainter outliers and uses a wider low-pass to judge them by; lower
   catches only the obvious ones.

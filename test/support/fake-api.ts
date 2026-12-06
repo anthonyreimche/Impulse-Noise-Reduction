@@ -62,7 +62,7 @@ export interface Rig {
   maskBag(id: string): Readonly<Record<string, unknown>> | undefined;
 }
 
-export function fakeApi(initial: Record<string, unknown> = {}): Rig {
+export function fakeApi(initial: Record<string, unknown> = {}, maskId: string | null = null): Rig {
   const panels: PanelContribution[] = [];
   const stages: ProcessingStageContribution[] = [];
   const commits: string[] = [];
@@ -89,7 +89,7 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
   function useParamScope(): ParamScope {
     const params = develop((s) => s.paramBag);
     return {
-      maskId: null,
+      maskId,
       getParam: (key) => (key in params ? params[key] : defaults.get(key)),
       getParams: () => develop.getState().paramBag,
       setParams: (patch) => develop.getState().setDynParams(patch),
@@ -141,7 +141,7 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
 const e = React.createElement;
 
 const ui = {
-  Stack: (props: StackProps) => e("div", null, props.children),
+  Stack: (props: StackProps) => e("div", { style: props.style }, props.children),
   Toggle: (props: ToggleProps) =>
     e(
       "label",
