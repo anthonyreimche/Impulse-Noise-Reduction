@@ -202,7 +202,7 @@ function H() {
 var U = `${r}.panel`;
 function W() {
 	let e = g.stores.useDevelopStore.getState();
-	e.setDynParams(m()), e.commitEdit(c);
+	e.setDynParams(m()), e.commitEdit(c, { detail: "All settings" });
 }
 function G(e) {
 	_(e), e.registerProcessingStage(H()), e.registerPanel({
