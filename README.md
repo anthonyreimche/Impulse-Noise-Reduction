@@ -19,6 +19,10 @@ replaces it from the pixels next to it, and leaves every other pixel alone.
 **In masks:** add Impulse Noise Reduction to a mask from the Masking panel's
 Adjust tab to clean the pixels inside that mask only.
 
+## Languages
+
+From 1.2.0, on Safelight 3.2.11 or newer, the panel follows Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text. Undo's step names stay in English, because they are saved with the edit.
+
 ## The math
 
 The tool works on the photo in CIE Lab, after the tone and colour edits, so the

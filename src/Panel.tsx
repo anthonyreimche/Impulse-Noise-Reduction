@@ -14,13 +14,14 @@ export function ImpulseNoiseReductionPanel() {
   const { Slider } = api.components;
   const { Stack } = api.ui;
   const scope = api.develop.useParamScope();
+  const t = api.i18n.useT();
   const params = readParams(scope.getParams());
   const apply = (patch: Partial<typeof params>) => scope.setParams(bagPatch({ ...readParams(scope.getParams()), ...patch }));
 
   return (
     <Stack gap={6} style={scope.maskId === null ? { padding: 12 } : undefined}>
       <Slider
-        label={LABELS.threshold}
+        label={t(LABELS.threshold)}
         value={params.threshold}
         min={RANGES.threshold.min}
         max={RANGES.threshold.max}

@@ -29,7 +29,7 @@ function _(e) {
 //#endregion
 //#region src/Panel.tsx
 function v() {
-	let { Slider: n } = g.components, { Stack: r } = g.ui, i = g.develop.useParamScope(), a = f(i.getParams()), c = (e) => i.setParams(p({
+	let { Slider: n } = g.components, { Stack: r } = g.ui, i = g.develop.useParamScope(), a = g.i18n.useT(), c = f(i.getParams()), l = (e) => i.setParams(p({
 		...f(i.getParams()),
 		...e
 	}));
@@ -37,13 +37,13 @@ function v() {
 		gap: 6,
 		style: i.maskId === null ? { padding: 12 } : void 0
 	}, /* @__PURE__ */ h.createElement(n, {
-		label: o.threshold,
-		value: a.threshold,
+		label: a(o.threshold),
+		value: c.threshold,
 		min: t.threshold.min,
 		max: t.threshold.max,
 		step: 1,
 		defaultValue: e.threshold,
-		onChange: (e) => c({ threshold: e }),
+		onChange: (e) => l({ threshold: e }),
 		onCommit: () => i.commit(s("threshold"))
 	}));
 }
